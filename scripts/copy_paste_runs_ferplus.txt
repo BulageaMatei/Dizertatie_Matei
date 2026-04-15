@@ -1,0 +1,39 @@
+# Copy-paste one line at a time on the VM (from project root: Dizertatie_Matei).
+# FER+ expected layout after unzip:
+#   data/raw/ferplus/train
+#   data/raw/ferplus/validation (or val)
+#   data/raw/ferplus/test
+#
+# Each --run_name must be unique so outputs do not overwrite.
+# All commands below use --checkpoint_metric loss (recommended for your overfitting pattern).
+
+# --- Reference (typical starting point) ---
+python main.py --experiment both --dataset ferplus --data_root data/raw --run_name ferplus_lr1e4_wd1e4_bs64_drop04 --lr 1e-4 --weight_decay 1e-4 --batch_size 64 --dropout 0.4 --checkpoint_metric loss
+
+# --- Learning rate sweep (same WD / BS / dropout) ---
+python main.py --experiment both --dataset ferplus --data_root data/raw --run_name ferplus_lr3e5_wd1e4_bs64_drop04 --lr 3e-5 --weight_decay 1e-4 --batch_size 64 --dropout 0.4 --checkpoint_metric loss
+python main.py --experiment both --dataset ferplus --data_root data/raw --run_name ferplus_lr1e5_wd1e4_bs64_drop04 --lr 1e-5 --weight_decay 1e-4 --batch_size 64 --dropout 0.4 --checkpoint_metric loss
+python main.py --experiment both --dataset ferplus --data_root data/raw --run_name ferplus_lr3e4_wd1e4_bs64_drop04 --lr 3e-4 --weight_decay 1e-4 --batch_size 64 --dropout 0.4 --checkpoint_metric loss
+
+# --- Weight decay sweep ---
+python main.py --experiment both --dataset ferplus --data_root data/raw --run_name ferplus_lr1e4_wd0_bs64_drop04 --lr 1e-4 --weight_decay 0 --batch_size 64 --dropout 0.4 --checkpoint_metric loss
+python main.py --experiment both --dataset ferplus --data_root data/raw --run_name ferplus_lr1e4_wd1e5_bs64_drop04 --lr 1e-4 --weight_decay 1e-5 --batch_size 64 --dropout 0.4 --checkpoint_metric loss
+python main.py --experiment both --dataset ferplus --data_root data/raw --run_name ferplus_lr1e4_wd1e3_bs64_drop04 --lr 1e-4 --weight_decay 1e-3 --batch_size 64 --dropout 0.4 --checkpoint_metric loss
+
+# --- Dropout sweep ---
+python main.py --experiment both --dataset ferplus --data_root data/raw --run_name ferplus_lr1e4_wd1e4_bs64_drop02 --lr 1e-4 --weight_decay 1e-4 --batch_size 64 --dropout 0.2 --checkpoint_metric loss
+python main.py --experiment both --dataset ferplus --data_root data/raw --run_name ferplus_lr1e4_wd1e4_bs64_drop05 --lr 1e-4 --weight_decay 1e-4 --batch_size 64 --dropout 0.5 --checkpoint_metric loss
+
+# --- Batch size ---
+python main.py --experiment both --dataset ferplus --data_root data/raw --run_name ferplus_lr1e4_wd1e4_bs32_drop04 --lr 1e-4 --weight_decay 1e-4 --batch_size 32 --dropout 0.4 --checkpoint_metric loss
+python main.py --experiment both --dataset ferplus --data_root data/raw --run_name ferplus_lr1e4_wd1e4_bs128_drop04 --lr 1e-4 --weight_decay 1e-4 --batch_size 128 --dropout 0.4 --checkpoint_metric loss
+
+# --- Backbone comparison ---
+python main.py --experiment both --dataset ferplus --data_root data/raw --run_name ferplus_resnet18_lr1e4_wd1e4_bs64 --backbone resnet18 --lr 1e-4 --weight_decay 1e-4 --batch_size 64 --dropout 0.4 --checkpoint_metric loss
+python main.py --experiment both --dataset ferplus --data_root data/raw --run_name ferplus_effb0_lr1e4_wd1e4_bs64 --backbone efficientnet_b0 --lr 1e-4 --weight_decay 1e-4 --batch_size 64 --dropout 0.4 --checkpoint_metric loss
+
+# --- Baseline only (faster) ---
+python main.py --experiment baseline --dataset ferplus --data_root data/raw --run_name ferplus_baseline_only_lr1e4_wd1e4 --lr 1e-4 --weight_decay 1e-4 --batch_size 64 --dropout 0.4 --checkpoint_metric loss
+
+# --- CL only (run baseline first in the same run_name tree if you want direct plots) ---
+python main.py --experiment cl --dataset ferplus --data_root data/raw --run_name ferplus_cl_only_lr1e4_wd1e4 --lr 1e-4 --weight_decay 1e-4 --batch_size 64 --dropout 0.4 --checkpoint_metric loss

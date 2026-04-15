@@ -1,0 +1,71 @@
+Titlu:
+Metodă de micșorare a efectului incertitudinilor de adnotare în problema recunoașterii expresiilor faciale
+
+
+Descriere:
+Adnotarea calitativă a seturilor de date cu imagini ce conțin expresii faciale este extrem de dificilă pentru că expresiile faciale pot fi ambigue și subiectivitatea adnotatorilor are o mare pondere în acest caz. 
+Aceste ambiguități în adnotare duc la probleme în antrenarea rețelelor convoluționale adânci. Lucrarea de față își propune analiza unei metode de a micșora eficient efectul incertitudinilor de adnotare și de a 
+preveni supra-învățarea pe astfel de imagini. 
+Implementarea va fi realizată în limbajul de programare Python, folosind biblioteci specializate pentru acest scop. 
+Analiza se va face pe seturi de date publice cu exemplificări în problema recunoșterii expresiilor faciale.
+
+
+Contributii:
+1. Se vor analiza seturi de date publice cu imagini faciale adnotate pentru recunoașterea expresiilor. 
+2. Se va alege din literatura de specialitate o metodă care este construită pentru a atenua efectele eșantioanelor cu adnotări zgomotoase din setul de date. 
+3. Se va testa metoda aleasă pe seturile de date cu imagini faciale și se vor analiza comparativ rezultatele.
+
+
+
+Resurse si bibliografie:
+Northcutt, Curtis, Lu Jiang, and Isaac Chuang. "Confident learning: Estimating uncertainty in dataset labels." Journal of Artificial Intelligence Research 70 (2021): 1373-1411.
+
+Want et al. (2019), Natarajan et al. (2017), Lipton et al. (2018), Goldberg & Ben-Reuven (2017), Sukhbaatar et al. (2015) Systematic/Asymmetric Class-Conditional Label Noise
+
+Fix pe tema:
+(Pleiss et al. 2020; Yu et al., ICML, 2019; Li et al., ICLR, 2020; Wei et al. CVPR, 2020, Northcutt et al., JAIR, 2021)
+
+
+
+Best starting set
+
+A Survey on Facial Expression Recognition of Static and Dynamic Emotions (2024).
+This is the best recent overview to orient yourself quickly: datasets, evaluation criteria, and challenge categories, including uncertainties in static FER.
+Training Deep Networks for Facial Expression Recognition with Crowd-Sourced Label Distribution (Barsoum et al., 2016).
+Foundational for your topic. It introduced the idea that, for FER, using the label distribution from multiple annotators is better than collapsing everything to a single hard label by majority vote; this is also the paper behind FER+.
+Reliable Crowdsourcing and Deep Locality-Preserving Learning for Expression Recognition in the Wild (Li et al., CVPR 2017).
+Important because it introduced RAF-DB, with about 30,000 in-the-wild facial images and roughly 40 annotations per image, which makes it central for discussing subjectivity and annotation reliability.
+AffectNet: A Database for Facial Expression, Valence, and Arousal Computing in the Wild (Mollahosseini et al., 2017).
+Core dataset paper. AffectNet contains over 1,000,000 facial images, with a large manually annotated subset and both categorical emotion and valence-arousal labels.
+RAF-AU Database: In-the-Wild Facial Expressions with Subjective Emotion Judgement and Objective AU Annotations (Yan et al., ACCV 2020).
+Very relevant to your thesis because it explicitly connects subjective emotion labels with more objective Action Unit (AU) annotations, which is exactly the kind of bridge you may want when handling ambiguity.
+
+Most relevant method papers for your exact thesis
+
+Suppressing Uncertainties for Large-Scale Facial Expression Recognition (Wang et al., CVPR 2020) — SCN.
+Probably one of the most important papers for you. It explicitly frames FER as suffering from uncertainties due to ambiguous expressions, image quality, and annotator subjectivity, and proposes Self-Cure Network to suppress uncertainty and prevent overfitting on uncertain facial images.
+Label Distribution Learning on Auxiliary Label Space Graphs for Facial Expression Recognition (Chen et al., CVPR 2020) — LDL-ALSG.
+This paper directly targets annotation inconsistency and label ambiguity by learning label distributions guided by auxiliary tasks such as AUs and landmarks. Very thesis-aligned if you want a principled soft-label formulation.
+Dive into Ambiguity: Latent Distribution Mining and Pairwise Uncertainty Estimation for Facial Expression Recognition (She et al., CVPR 2021) — DMUE.
+A key ambiguity paper. It addresses FER annotation ambiguity through latent distribution mining plus pairwise uncertainty estimation, so it is directly on your problem definition.
+Relative Uncertainty Learning for Facial Expression Recognition (Zhang et al., NeurIPS 2021) — RUL.
+Strong paper on uncertainty modeling. It treats uncertainty as a relative concept tied to sample difficulty rather than assuming a fixed distribution, and reports state-of-the-art results on noisy FER settings.
+Learn From All: Erasing Attention Consistency for Noisy Label Facial Expression Recognition (Zhang et al., ECCV 2022) — EAC.
+Very useful if your thesis emphasizes preventing memorization of noisy labels. EAC approaches noisy-label FER from a feature-learning / attention-consistency perspective instead of relying on small-loss filtering.
+Uncertainty-Aware Label Distribution Learning for Facial Expression Recognition (Le et al., WACV 2023).
+Another paper very close to your thesis. It says ambiguity causes noisy and inconsistent annotations, then builds emotion label distributions using valence-arousal neighborhood information plus label uncertainty.
+Noisy label facial expression recognition via face-specific label distribution learning (Shin et al., Image and Vision Computing, 2024) — FSLDL.
+Recent journal paper. It proposes learning a face-specific emotion distribution rather than trusting a single noisy label, using augmented facial views to build better targets.
+Prior-based Objective Inference Mining Potential Uncertainty for Facial Expression Recognition (Liu et al., 2024).
+Recent and very aligned with your thesis. It uses AU/emotion prior knowledge, derives more objective soft targets, and adds an uncertainty estimation module to balance subjective annotations. This one is especially interesting if you want a modern method section.
+Navigating Label Ambiguity for Facial Expression Recognition in the Wild (Lee et al., AAAI 2025) — NLA.
+This is the most recent paper in your niche that I found and one of the most relevant. It explicitly targets label ambiguity, noise, and class imbalance together, and presents itself as the first framework to address both ambiguity/noise and imbalance in one model.
+
+If you only read 6 first, I would go in this order:
+
+Barsoum et al. 2016 (FER+/label distributions)
+Li et al. 2017 (RAF-DB)
+Wang et al. 2020 (SCN)
+She et al. 2021 (DMUE)
+Zhang et al. 2021 (RUL)
+Lee et al. 2025 (NLA

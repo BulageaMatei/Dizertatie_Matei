@@ -1,0 +1,21 @@
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+
+# Data and artifacts
+data/raw/
+outputs/
+
+# Large files
+*.zip
+*.pth
+*.npy
+
+# OS/editor
+.DS_Store
+Thumbs.db
