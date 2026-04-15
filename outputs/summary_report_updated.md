@@ -4,8 +4,8 @@ Total runs with baseline+CL comparison: **14**
 
 ## Highlights by Dataset
 
-- **fer2013**: 3/11 runs improved macro-F1. Best: `lr1e4_wd1e3_bs64_drop04` (Δmacro-F1=+0.0304, Δacc=+0.0174). Worst: `lr3e5_wd1e4_bs64_drop04` (Δmacro-F1=-0.0291).
-- **ferplus**: 1/3 runs improved macro-F1. Best: `ferplus_mismatch_lr1e4_wd1e4_bs64_drop04` (Δmacro-F1=+0.0379, Δacc=+0.0204). Worst: `ferplus_lr1e4_wd1e4_bs64_drop04` (Δmacro-F1=-0.0401).
+- **fer2013**: 3/11 rulari au crescut perfomanta macro-F1. Best: `lr1e4_wd1e3_bs64_drop04` (Δmacro-F1=+0.0304, Δacc=+0.0174). Worst: `lr3e5_wd1e4_bs64_drop04` (Δmacro-F1=-0.0291).
+- **ferplus**: 1/3 rulari au crescut perfomanta macro-F1. Best: `ferplus_mismatch_lr1e4_wd1e4_bs64_drop04` (Δmacro-F1=+0.0379, Δacc=+0.0204). Worst: `ferplus_lr1e4_wd1e4_bs64_drop04` (Δmacro-F1=-0.0401).
 
 ## Full Table
 
